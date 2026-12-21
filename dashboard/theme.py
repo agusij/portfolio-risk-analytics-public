@@ -8,11 +8,19 @@ DARK = {
     "background": "#101822", "surface": "#172231", "foreground": "#E9F1FB",
     "muted": "#ADBACB", "border": "#314255", "accent": "#5CC7E8",
     "hover": "#26364A",
+    "info": "#163349", "info-text": "#BDEBFF",
+    "error": "#40232B", "error-text": "#FFD0D6",
+    "warning": "#3B301C", "warning-text": "#FFE5A3",
+    "success": "#18392E", "success-text": "#B8F2D5",
 }
 LIGHT = {
     "background": "#F3F6FA", "surface": "#FFFFFF", "foreground": "#16263B",
     "muted": "#53657A", "border": "#D5DFE9", "accent": "#087C9C",
     "hover": "#E6EDF5",
+    "info": "#E5F3FC", "info-text": "#174A70",
+    "error": "#FCE8EB", "error-text": "#8B2636",
+    "warning": "#FFF3D6", "warning-text": "#704C08",
+    "success": "#E2F5EA", "success-text": "#185B3A",
 }
 
 
@@ -20,6 +28,20 @@ def apply_theme(dark: bool) -> None:
     """Apply the selected palette to controls, popovers and tabular content."""
     palette = DARK if dark else LIGHT
     variables = " ".join(f"--dashboard-{name}: {color};" for name, color in palette.items())
+    # Alert backgrounds and text must switch together, independently of the
+    # native Streamlit theme. Retain the semantic colors of each alert type.
+    alert_styles = "\n".join(
+        f'''
+        .stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContent{kind}"]) {{
+            background-color: var(--dashboard-{kind.lower()});
+            color: var(--dashboard-{kind.lower()}-text);
+            border: 1px solid var(--dashboard-border);
+        }}
+        .stApp [data-testid="stAlertContent{kind}"] :is(p, a, li, strong, code) {{
+            color: var(--dashboard-{kind.lower()}-text);
+        }}
+        ''' for kind in ("Info", "Warning", "Error", "Success")
+    )
     # Native Streamlit grids draw into canvas, so adapt their palette when the
     # in-app toggle differs from the native browser theme.
     native_dark = st.context.theme.type == "dark"
@@ -39,6 +61,15 @@ def apply_theme(dark: bool) -> None:
         .stApp :is([data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p) {{
             color: var(--dashboard-muted);
         }}
+        .stApp button[aria-label^="Help for"],
+        .stApp button[aria-label^="Help for"] svg {{
+            color: var(--dashboard-muted);
+            opacity: 1;
+        }}
+        .stApp button[aria-label^="Help for"] svg {{
+            stroke: var(--dashboard-muted) !important;
+        }}
+        {alert_styles}
         .stApp a {{ color: var(--dashboard-accent); }}
         .stApp [role="tab"][aria-selected="true"] p {{ color: var(--dashboard-accent); }}
         .stApp :is([data-testid="stVerticalBlock"], [data-testid="stDataFrame"],
