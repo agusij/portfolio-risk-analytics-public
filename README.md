@@ -9,7 +9,7 @@ An end-to-end Python and Streamlit project for exploring ETF portfolio performan
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-[Analytical methodology](docs/methodology.md)
+[Open the live Streamlit demo](https://agusij-portfolio-risk-analytics-demo.streamlit.app/) · [Analytical methodology](docs/methodology.md)
 
 **Public demonstration dataset:** independently generated fictional ETF observations, 2015–2025. All charts, filters and calculations work offline using reproducible synthetic market series. The ticker labels indicate illustrative exposures, and the event windows do not reproduce the actual historical outcomes.
 
