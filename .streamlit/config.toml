@@ -1,0 +1,25 @@
+[theme]
+base = "dark"
+baseFontSize = 14
+baseRadius = "medium"
+showWidgetBorder = true
+paddingTop = "1.25rem"
+
+[theme.dark]
+primaryColor = "#5CC7E8"
+backgroundColor = "#101822"
+secondaryBackgroundColor = "#172231"
+textColor = "#E9F1FB"
+borderColor = "#314255"
+chartCategoricalColors = ["#5CC7E8", "#9BAAC0", "#4AAC91", "#A489ED", "#EE9A5C", "#DBB64D", "#DC79AE"]
+
+[theme.light]
+primaryColor = "#087C9C"
+backgroundColor = "#F3F6FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#16263B"
+borderColor = "#D5DFE9"
+chartCategoricalColors = ["#087C9C", "#64748B", "#087756", "#7C3AED", "#B45309", "#A16207", "#BE185D"]
+
+[browser]
+gatherUsageStats = false

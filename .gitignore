@@ -1,0 +1,22 @@
+# Local environments and credentials
+.venv/
+venv/
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# Downloaded and generated market data
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Ignore all local dashboard data bundles. The public demo is generated in code.
+/data/deployment/

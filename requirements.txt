@@ -1,0 +1,12 @@
+yfinance
+pandas
+numpy
+duckdb
+plotly
+streamlit
+pyarrow
+jupyter
+ipykernel
+pytest
+exchange-calendars
+kaleido>=1,<2
